@@ -27,11 +27,13 @@ jobs:
           python-version: "3.12"
 
       - name: Run automated pytest verification
+        working-directory: CODE
         run: |
           pip install -r requirements.txt
           python -m pytest -v
 
       - name: Build static GitHub Pages bundle
+        working-directory: CODE
         run: python scripts/build_pages.py
 
       - name: Setup Pages
@@ -42,7 +44,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "./dist"
+          path: "./CODE/dist"
 
   deploy:
     environment:

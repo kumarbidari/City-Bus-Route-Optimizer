@@ -1,56 +1,66 @@
 # City Bus Route Optimiser (DSA II)
 
-**Live Demo (GitHub Pages):** https://akshay7483.github.io/City-Bus-Route-Optimiser/  
-**GitHub Repository:** https://github.com/Akshay7483/City-Bus-Route-Optimiser
+**Live Demo (GitHub Pages):** https://kumarbidari.github.io/City-Bus-Route-Optimizer/  
+**GitHub Repository:** https://github.com/kumarbidari/City-Bus-Route-Optimizer
 
 A complete BTech Computer Science (Data Structures and Algorithms II) web application that models the **Bengaluru BMTC** bus network as an undirected weighted graph using an **Adjacency List** and compares two from-scratch pathfinding algorithms:
 
 - **Breadth-First Search (BFS):** Finds the route with the **fewest bus stops** (`O(V + E)`).
 - **Dijkstra's Algorithm:** Finds the route with the **shortest total distance in kilometres** (`O((V + E) log V)` using a binary min-heap).
 
-> **Deployment Note:** Running `python app.py` locally executes the full Python + Flask backend (`graph.py`, `algorithms.py`, `benchmark.py`). Because GitHub Pages serves static assets only, the GitHub Pages deployment automatically runs a static browser adapter (`static/js/static_adapter.js`) over `data/bmtc_network.json` via [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml).
+> **Deployment Note:** Running `python app.py` locally inside `CODE/` executes the full Python + Flask backend (`graph.py`, `algorithms.py`, `benchmark.py`). Because GitHub Pages serves static assets only, the GitHub Pages deployment automatically runs a static browser adapter (`CODE/static/js/static_adapter.js`) over `CODE/data/bmtc_network.json` via [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml).
 
 ## Project Structure
 
 ```text
-city bus route optimizer/
-├── app.py                  # Flask application & REST API endpoints
-├── graph.py                # BusGraph class (Adjacency List representation)
-├── algorithms.py           # Manual BFS and Dijkstra implementations
-├── bus_data.py             # Bengaluru BMTC GTFS dataset loader
-├── data/
-│   └── bmtc_network.json   # Verified BMTC stops, routes & connections (390 stops, 471 edges)
-├── benchmark.py            # Multi-trial timing using time.perf_counter()
-├── requirements.txt        # Lightweight Python dependencies (Flask, pytest)
-├── templates/
-│   └── index.html          # Responsive web UI
-├── static/
-│   ├── css/style.css       # Application styling
-│   └── js/main.js          # API client, SVG Graph View, Leaflet Map, Chart.js
-├── tests/
-│   ├── test_algorithms.py  # Graph, BFS, Dijkstra, and benchmark unit tests
-│   └── test_app.py         # Flask API integration tests
-└── docs/
-    ├── PROJECT_REPORT.md   # 20-section academic project report
-    ├── PPT_OUTLINE.md      # Slide-by-slide college presentation deck
-    └── DEMO_AND_VIVA.md    # Live demo script, source walkthrough, and viva Q&A
+City-Bus-Route-Optimizer/
+├── CODE/
+│   ├── app.py                  # Flask application & REST API endpoints
+│   ├── graph.py                # BusGraph class (Adjacency List representation)
+│   ├── algorithms.py           # Manual BFS and Dijkstra implementations
+│   ├── bus_data.py             # Bengaluru BMTC GTFS dataset loader
+│   ├── benchmark.py            # Multi-trial timing using time.perf_counter()
+│   ├── requirements.txt        # Lightweight Python dependencies (Flask, pytest)
+│   ├── data/
+│   │   └── bmtc_network.json   # Verified BMTC stops, routes & connections (390 stops, 471 edges)
+│   ├── scripts/                # GitHub Pages build & document/PPT generation scripts
+│   ├── templates/
+│   │   └── index.html          # Responsive web UI
+│   ├── static/
+│   │   ├── css/style.css       # Application styling
+│   │   └── js/                 # API client, static adapter, SVG Graph View, Leaflet Map, Chart.js
+│   └── tests/
+│       ├── test_algorithms.py  # Graph, BFS, Dijkstra, and benchmark unit tests
+│       └── test_app.py         # Flask API integration tests
+├── DOCUMENT(REPORT)/
+│   ├── City_Bus_Route_Optimiser_Report.pdf
+│   ├── City_Bus_Route_Optimiser_Report.docx
+│   ├── PROJECT_REPORT.md       # 20-section academic project report
+│   └── DEMO_AND_VIVA.md        # Live demo script, source walkthrough, and viva Q&A
+└── PPT/
+    ├── City_Bus_Route_Optimiser_Presentation.pptx
+    └── PPT_OUTLINE.md          # Slide-by-slide college presentation deck
 ```
 
 ## Quick Start
 
-1. **Install dependencies:**
+1. **Navigate to the code directory:**
+   ```powershell
+   cd CODE
+   ```
+2. **Install dependencies:**
    ```powershell
    pip install -r requirements.txt
    ```
-2. **Run automated tests:**
+3. **Run automated tests:**
    ```powershell
    pytest -v
    ```
-3. **Start the Flask web server:**
+4. **Start the Flask web server:**
    ```powershell
    python app.py
    ```
-4. **Open in browser:**
+5. **Open in browser:**
    Navigate to `http://127.0.0.1:5000`.
 
 ## Key Features
